@@ -49,4 +49,17 @@ unreal/DerivedDataCache/
 unreal/Build/
 unreal/.vs/
 unreal/*.sln
-unreal/input.json
+unreal/input.json
+# Keep safe env templates tracked
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Editor, logs & keys
+.vscode/
+.idea/
+*.log
+*.pem
+*.key
+.coverage
+htmlcov/
