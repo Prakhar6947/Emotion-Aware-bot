@@ -8,9 +8,8 @@ import SubtitleOverlay from '../components/SubtitleOverlay';
 import RobotScene3D from '../components/RobotScene3D';
 import MemoryTimeline from '../components/MemoryTimeline';
 import AnalyticsDashboard from '../components/AnalyticsDashboard';
-import ChatPanel from '../components/ChatPanel';
 import '../styles/PremiumDashboard.css';
-import { LogOut, User, BarChart2, Brain, Home, Mic, MicOff, Settings, Network } from 'lucide-react';
+import { LogOut, User, BarChart2, Brain, Home, Mic, MicOff, Network } from 'lucide-react';
 
 type ActiveTab = 'dashboard' | 'analytics' | 'memories' | 'profile';
 

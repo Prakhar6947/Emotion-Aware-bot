@@ -43,9 +43,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ currentEmotion = 'neutral', sessi
   const user = useAuthStore((state) => state.user);
   const token = useAuthStore((state) => state.token);
 
-  // Latest message for Subtitle mode
-  const latestMessage = messages[messages.length - 1];
-
   // Auto-scroll to bottom
   useEffect(() => {
     if (mode === 'standard') {

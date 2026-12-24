@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React from 'react';
 
 /**
  * RobotScene3D — Member 4's Integration Slot
@@ -18,57 +18,12 @@ import React, { useEffect, useState, useRef } from 'react';
  *   → { emotion: "happy", behavior: { animation: "dance", speed: 1.2, color: "#ffd700" } }
  */
 
-const EMOTION_COLORS: Record<string, string> = {
-  happy: '#ffd700', sad: '#4169e1', angry: '#ff4444',
-  fearful: '#9400d3', surprised: '#ff8c00', disgust: '#556b2f',
-  calm: '#00ced1', neutral: '#00d4ff',
-};
-
-const EMOTION_ANIMATIONS: Record<string, string> = {
-  happy: '🕺 Dancing', sad: '😞 Head Down', angry: '😤 Stomping',
-  fearful: '😨 Cowering', surprised: '😲 Jumping Back',
-  disgust: '🤢 Turning Away', calm: '🧘 Idle Breath', neutral: '🤖 Idle Breath',
-};
-
-const EMOTION_BG: Record<string, string> = {
-  happy: 'radial-gradient(ellipse at center, rgba(255,215,0,0.15) 0%, transparent 70%)',
-  sad: 'radial-gradient(ellipse at center, rgba(65,105,225,0.15) 0%, transparent 70%)',
-  angry: 'radial-gradient(ellipse at center, rgba(255,68,68,0.15) 0%, transparent 70%)',
-  fearful: 'radial-gradient(ellipse at center, rgba(148,0,211,0.15) 0%, transparent 70%)',
-  surprised: 'radial-gradient(ellipse at center, rgba(255,140,0,0.15) 0%, transparent 70%)',
-  calm: 'radial-gradient(ellipse at center, rgba(0,206,209,0.15) 0%, transparent 70%)',
-  neutral: 'radial-gradient(ellipse at center, rgba(0,212,255,0.12) 0%, transparent 70%)',
-  disgust: 'radial-gradient(ellipse at center, rgba(85,107,47,0.15) 0%, transparent 70%)',
-};
-
 interface RobotScene3DProps {
   emotion: string;
 }
 
-const RobotScene3D: React.FC<RobotScene3DProps> = ({ emotion }) => {
-  const color = EMOTION_COLORS[emotion] || '#00d4ff';
-  const animation = EMOTION_ANIMATIONS[emotion] || '🤖 Idle';
-  const bg = EMOTION_BG[emotion] || EMOTION_BG['neutral'];
-
-  // Orbiting particle simulation (CSS animation, no Three.js needed for placeholder)
-  const [orbitAngle, setOrbitAngle] = useState(0);
-  const rafRef = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
-    const animate = () => {
-      setOrbitAngle((a) => (a + 0.5) % 360);
-      rafRef.current = requestAnimationFrame(animate);
-    };
-    rafRef.current = requestAnimationFrame(animate);
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
-  }, []);
-
-  const orbitX = 50 + 36 * Math.cos((orbitAngle * Math.PI) / 180);
-  const orbitY = 50 + 18 * Math.sin((orbitAngle * Math.PI) / 180);
-  const orbit2X = 50 + 36 * Math.cos(((orbitAngle + 120) * Math.PI) / 180);
-  const orbit2Y = 50 + 18 * Math.sin(((orbitAngle + 120) * Math.PI) / 180);
-  const orbit3X = 50 + 36 * Math.cos(((orbitAngle + 240) * Math.PI) / 180);
-  const orbit3Y = 50 + 18 * Math.sin(((orbitAngle + 240) * Math.PI) / 180);
+const RobotScene3D: React.FC<RobotScene3DProps> = ({ emotion: _emotion }) => {
+  void _emotion;
 
   return (
     <div

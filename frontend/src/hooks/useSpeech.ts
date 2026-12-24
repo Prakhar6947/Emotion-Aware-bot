@@ -66,7 +66,6 @@ export const useSpeech = () => {
   const audioContextRef = useRef<AudioContext | null>(null);
   const processorRef = useRef<ScriptProcessorNode | null>(null);
   const pcmDataRef = useRef<Float32Array[]>([]);
-  const recognitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
 
@@ -191,7 +190,7 @@ export const useSpeech = () => {
   // ── Text-to-Speech (Browser Speech Synthesis API) ──
   const speak = useCallback((
     text: string,
-    emotion: string = 'neutral',
+    _emotion: string = 'neutral',
     voiceSettings: { rate: number; pitch: number } = { rate: 1, pitch: 1 },
     onEnd?: () => void
   ) => {
