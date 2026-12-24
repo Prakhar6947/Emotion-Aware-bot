@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 router = APIRouter(prefix="/api/bridge", tags=["Bridge"])
-BRIDGE_URL = os.getenv("BRIDGE_URL", "http://172.21.205.94:8000/state")
+BRIDGE_URL = os.getenv("BRIDGE_URL", "http://localhost:8000/state")
 
 class SpeechStateRequest(BaseModel):
     is_speaking: bool

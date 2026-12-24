@@ -16,7 +16,7 @@ from database.models import User
 load_dotenv()
 
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
-BRIDGE_URL = os.getenv("BRIDGE_URL", "http://172.21.205.94:8000/state")
+BRIDGE_URL = os.getenv("BRIDGE_URL", "http://localhost:8000/state")
 
 # ── Helpers for Background Tasks ───────────────────────────────────────────
 

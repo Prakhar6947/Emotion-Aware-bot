@@ -273,7 +273,7 @@ Create `backend/.env`:
 GEMINI_API_KEY=your_gemini_api_key_here
 LLM_MODEL=gemini-1.5-flash
 XAI_API_KEY=optional_xai_grok_key
-BRIDGE_URL=http://172.21.205.94:8000/state
+BRIDGE_URL=http://localhost:8000/state
 ```
 
 > **Note:** Update `BRIDGE_URL` with your WSL2 IP (`wsl hostname -I`) if it changes across reboots. `ChatEngine` uses Gemini by default, falls back to xAI Grok if configured, and gracefully degrades to empathetic static responses if no API key is present.
