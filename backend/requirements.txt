@@ -21,7 +21,7 @@ tqdm
 chromadb
 sentence-transformers
 deepface
-fer>=22.5.1
+fer>=25.10.3
 mediapipe
 opencv-python
 # Other dependencies
